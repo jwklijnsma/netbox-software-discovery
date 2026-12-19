@@ -24,6 +24,7 @@ nav = [
     { "Agent configuration" = "configuration.md" },
     { "Object matching" = "matching.md" },
     { "Proxmox" = "proxmox.md" },
+    { "DirectAdmin and frameworks" = "directadmin.md" },
   ] },
   { "Reference" = [
     { "API" = "api.md" },

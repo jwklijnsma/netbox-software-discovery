@@ -16,3 +16,7 @@
 | `DISCOVER_CONTAINERS` | `true` | Docker/Podman containers |
 | `DISCOVER_KUBERNETES` | `true` | Kubernetes pods via kubectl |
 | `COMPLETE_INVENTORY` | `false` | Mark previously seen items absent; enable only after validating every configured collector and its permissions |
+| `DISCOVER_PLATFORMS` | `true` | Detect DirectAdmin, Docker and Podman (category `platform`) |
+| `DISCOVER_FRAMEWORKS` | `false` | Detect web frameworks (category `framework`); walks `/home/*/domains`, so opt in |
+| `DIRECTADMIN` | `auto` | DirectAdmin site scan: `auto` (only when `/usr/local/directadmin` exists), `true`, `false` |
+| `FRAMEWORK_PATHS` | empty | Extra colon-separated directories to scan (depth 2), e.g. `/var/www` |

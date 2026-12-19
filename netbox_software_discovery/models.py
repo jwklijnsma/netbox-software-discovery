@@ -29,7 +29,7 @@ class ReportingAgent(models.Model):
 
 class SoftwareInstallation(models.Model):
     """A software item reported by an agent, linked to a NetBox device or VM."""
-    CATEGORY_CHOICES = [(v, v.title()) for v in ("os", "package", "service", "container", "kubernetes", "runtime", "other")]
+    CATEGORY_CHOICES = [(v, v.title()) for v in ("os", "package", "service", "container", "kubernetes", "runtime", "platform", "framework", "other")]
     STATUS_CHOICES = [("running", "Running"), ("installed", "Installed"), ("stopped", "Stopped"), ("unknown", "Unknown")]
     agent = models.ForeignKey(ReportingAgent, on_delete=models.CASCADE, related_name="installations")
     object_type = models.ForeignKey(ContentType, on_delete=models.CASCADE, related_name="software_installations", null=True, blank=True)

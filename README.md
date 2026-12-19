@@ -12,6 +12,7 @@ Agent-based software inventory for **NetBox 4.5.x**. A small Python agent invent
 - systemd and Windows service state; Docker and Podman containers; Kubernetes pods via kubectl.
 - Explicit NetBox object binding (`NETBOX_OBJECT_TYPE` + `NETBOX_OBJECT_ID`) or conservative hostname matching.
 - Optional Proxmox VM metadata (`PROXMOX_CLUSTER`, `PROXMOX_NODE`, `PROXMOX_VMID`) so guest agents can be reconciled with Proxmox inventory.
+- Optional platform (DirectAdmin, Docker, Podman) and framework (WordPress, Symfony, Laravel, ...) detection plus a DirectAdmin plugin; see `docs/directadmin.md`.
 - Version change history and complete-inventory stale marking.
 
 > Scope note: Proxmox is the virtualization layer, not a guest package manager. Install the agent inside each guest VM/LXC. Set the optional Proxmox metadata variables to record the VMID/node/cluster. A future host-side Proxmox API collector can enrich guest-to-NetBox mapping; this release does not query the Proxmox API or automatically create NetBox VMs.
