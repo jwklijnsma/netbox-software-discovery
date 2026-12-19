@@ -21,4 +21,8 @@ class Config:
     include_services: bool = _bool("DISCOVER_SERVICES", True)
     include_containers: bool = _bool("DISCOVER_CONTAINERS", True)
     include_kubernetes: bool = _bool("DISCOVER_KUBERNETES", True)
+    include_platforms: bool = _bool("DISCOVER_PLATFORMS", True)
+    include_frameworks: bool = _bool("DISCOVER_FRAMEWORKS", False)
+    directadmin: str = os.getenv("DIRECTADMIN", "auto")
+    framework_paths: tuple = tuple(x for x in os.getenv("FRAMEWORK_PATHS", "").split(":") if x)
     complete_inventory: bool = _bool("COMPLETE_INVENTORY", False)

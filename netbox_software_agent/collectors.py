@@ -1,4 +1,5 @@
 """Cross-platform inventory collectors. Collectors are best-effort and never execute shell strings."""
+from . import frameworks
 import json, platform, shutil, socket, subprocess, sys
 from pathlib import Path
 
@@ -108,6 +109,9 @@ def collect(config):
     if config.include_services: items.extend(service_inventory())
     if config.include_containers: items.extend(container_inventory())
     if config.include_kubernetes: items.extend(kubernetes_inventory())
+    if getattr(config, "include_platforms", False): items.extend(frameworks.platform_inventory())
+    if getattr(config, "include_frameworks", False):
+        items.extend(frameworks.framework_inventory(getattr(config, "directadmin", "auto"), getattr(config, "framework_paths", ())))
     # Include hypervisor guest identity as metadata, not as guessed NetBox linkage.
     pve={"cluster":config.proxmox_cluster,"node":config.proxmox_node,"vmid":config.proxmox_vmid}
     return {"agent_id":config.agent_id or socket.getfqdn(),"hostname":socket.gethostname(),"fqdn":socket.getfqdn(),**info,"ip_addresses":network_info(),"agent_version":"0.1.0",
