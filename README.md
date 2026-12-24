@@ -17,6 +17,23 @@ Agent-based software inventory for **NetBox 4.5.x**. A small Python agent invent
 
 > Scope note: Proxmox is the virtualization layer, not a guest package manager. Install the agent inside each guest VM/LXC. Set the optional Proxmox metadata variables to record the VMID/node/cluster. A future host-side Proxmox API collector can enrich guest-to-NetBox mapping; this release does not query the Proxmox API or automatically create NetBox VMs.
 
+## How it fits together
+
+The agent runs inside each machine and reports to the plugin; the plugin never creates devices or VMs.
+
+```mermaid
+flowchart LR
+  subgraph guest[Each server, VM or LXC]
+    src[Packages: dpkg, RPM, APK, Windows registry<br>Services, Docker and Podman, kubectl] --> agent[Agent<br>Python]
+  end
+  agent -- "HTTPS POST to the ingest endpoint<br>with an agent API token" --> plugin
+  subgraph nb[NetBox]
+    plugin[Software Discovery plugin] --> match{Explicit object ID<br>or hostname match}
+    match --> models[(Reporting agents<br>Software installations<br>Version-change events)]
+    models --> ui[Inventory pages and<br>read-only REST API]
+  end
+```
+
 ## Requirements
 
 - NetBox 4.5.x and Python 3.12+ on the NetBox application environment.

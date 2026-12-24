@@ -24,6 +24,23 @@ operating system, installed packages, services, Docker/Podman containers and (wi
 
 </div>
 
+## How it fits together
+
+The agent runs inside each machine and reports to the plugin; the plugin never creates devices or VMs.
+
+```mermaid
+flowchart LR
+  subgraph guest[Each server, VM or LXC]
+    src[Packages: dpkg, RPM, APK, Windows registry<br>Services, Docker and Podman, kubectl] --> agent[Agent<br>Python]
+  end
+  agent -- "HTTPS POST to the ingest endpoint<br>with an agent API token" --> plugin
+  subgraph nb[NetBox]
+    plugin[Software Discovery plugin] --> match{Explicit object ID<br>or hostname match}
+    match --> models[(Reporting agents<br>Software installations<br>Version-change events)]
+    models --> ui[Inventory pages and<br>read-only REST API]
+  end
+```
+
 ## Features
 
 | Feature | What you get |
